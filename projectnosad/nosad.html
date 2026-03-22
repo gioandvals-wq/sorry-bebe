@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Please Don't Be Mad At Me</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #fff0f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .hamster {
+      width: 220px;
+      max-width: 80vw;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 24px;
+      color: #333;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    button {
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 1.2rem;
+      padding: 14px 28px;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff6b81;
+      color: white;
+    }
+
+    #noBtn {
+      background: #74b9ff;
+      color: white;
+    }
+
+    #fireworks {
+      display: none;
+    }
+
+    .fullscreen-no {
+      position: fixed !important;
+      top: 0;
+      left: 0;
+      width: 100vw !important;
+      height: 100vh !important;
+      border-radius: 0 !important;
+      font-size: 4rem !important;
+      z-index: 9999 !important;
+    }
+
+    .fullscreen-fireworks {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+      z-index: 9998;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container" id="mainContent">
+    <img src="sad-hamster.jpg" alt="Sad hamster" class="hamster" />
+    <h1>pls don't be mad at me :(</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">yes</button>
+      <button id="noBtn">no</button>
+    </div>
+  </div>
+
+  <img src="fireworks.gif" alt="Fireworks" id="fireworks" />
+
+  <!-- 🔊 AUDIO (no loop attribute now) -->
+  <audio id="yippeeSound" src="yippee.mp3"></audio>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const fireworks = document.getElementById("fireworks");
+    const mainContent = document.getElementById("mainContent");
+    const yippeeSound = document.getElementById("yippeeSound");
+
+    let noScale = 1;
+    let yesOffset = 0;
+    let loopStart = 1; // 🔥 change this to where the "yippee" starts
+
+    yesBtn.addEventListener("click", () => {
+      // grow NO button
+      noScale += 0.5;
+      noBtn.style.transform = `scale(${noScale})`;
+
+      // push YES button away
+      yesOffset += 40;
+      yesBtn.style.transform = `translateX(-${yesOffset}px)`;
+
+      // eventually fullscreen NO
+      if (noScale >= 8) {
+        noBtn.classList.add("fullscreen-no");
+        noBtn.textContent = "NO";
+      }
+    });
+
+    noBtn.addEventListener("click", () => {
+      // hide everything
+      mainContent.style.display = "none";
+
+      // show fireworks fullscreen
+      fireworks.style.display = "block";
+      fireworks.classList.add("fullscreen-fireworks");
+
+      // start from midpoint
+      yippeeSound.currentTime = loopStart;
+      yippeeSound.play();
+
+      // custom loop from midpoint
+      yippeeSound.addEventListener("timeupdate", () => {
+        if (yippeeSound.currentTime >= yippeeSound.duration - 0.1) {
+          yippeeSound.currentTime = loopStart;
+          yippeeSound.play();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
